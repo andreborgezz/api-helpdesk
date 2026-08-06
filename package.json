@@ -1,0 +1,25 @@
+{
+  "name": "api-tarefa-crud",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "André Borges",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx watch server.ts"
+  },
+  "dependencies": {
+    "axios": "^1.19.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.2",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.23.9",
+    "typescript": "^7.0.2"
+  }
+}
