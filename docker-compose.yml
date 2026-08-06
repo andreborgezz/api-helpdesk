@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: helpdesk-api
+    environment:
+      POSTGRES_USER: 
+      POSTGRES_PASSWORD: 
+      POSTGRES_DB: 
+    ports:
+      - "5433:5432"
+    volumes:
+      - helpdesk-db:/var/lib/postgresql/data
+
+volumes:
+  helpdesk-db:
