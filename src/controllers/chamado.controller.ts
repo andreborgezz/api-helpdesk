@@ -13,6 +13,8 @@ export const criarChamado = async (req: Request, res: Response) => {
 export const listaChamados = async (req: Request, res: Response) => {
     const { id, categoria, assunto, descricao, status } = req.query;
     return res.status(200).json({ id, categoria, assunto, descricao, status });
+    //pra testar se ta pegando a rota
+    // return res.json({ status: `get lista de chamados}` });
 };
 
 //delete chamado
