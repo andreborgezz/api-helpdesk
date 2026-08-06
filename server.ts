@@ -1,6 +1,6 @@
 import express from 'express';
-import usuarioRoutes from './src/routes/usuario.routes';
-import chamadoRoutes from './src/routes/chamado.routes';
+import usuarioRoutes from './src/routes/usuario.routes.js';
+import chamadoRoutes from './src/routes/chamado.routes.js';
 
 const app = express();
 app.use(express.json());

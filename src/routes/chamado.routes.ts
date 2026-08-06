@@ -1,5 +1,5 @@
 import { Router } from "express"; 
-import { criarChamado, listaChamados, deletarChamado, atualizarStatusChamado } from "../controllers/chamado.controller";
+import { criarChamado, listaChamados, deletarChamado, atualizarStatusChamado } from "../controllers/chamado.controller.js";
 
 const chamadoRoutes = Router();
 

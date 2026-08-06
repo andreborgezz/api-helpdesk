@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { criarUsuario, atualizarUsuario, deletarUsuario } from '../controllers/user.controller';
+import { criarUsuario, atualizarUsuario, deletarUsuario } from '../controllers/user.controller.js';
 
 const usuarioRoutes = Router();
 
