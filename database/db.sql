@@ -1,14 +1,21 @@
-create table usuarios (
-    id int primary key auto_increment,
-    nome varchar(255) not null,
-    email varchar(255) not null unique,
-    senha varchar(255) not null
+CREATE TYPE tipo_acesso AS ENUM ('Funcionario', 'TI');
+CREATE TYPE tipo_categoria AS ENUM ('Software', 'Perifericos', 'Outros');
+CREATE TYPE tipo_status AS ENUM ('Aberto', 'Em andamento', 'Fechado', 'Concluido');
+
+CREATE TABLE usuarios (
+    id_usuario SERIAL PRIMARY KEY,
+    acesso tipo_acesso,
+    nome VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
 );
 
-create table chamados (
-    id int primary key auto_increment,
-    categoria enum('Software', 'Perifericos', 'Outros') not null,
-    assunto varchar(255) not null,
-    descricao text not null,
-    status enum('Aberto', 'Em andamento', 'Fechado', 'Concluido') not null
+CREATE TABLE chamados (
+    id_chamado SERIAL PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+    categoria tipo_categoria NOT NULL,
+    assunto VARCHAR(255) NOT NULL,
+    descricao TEXT NOT NULL,
+    status tipo_status NOT NULL
 );

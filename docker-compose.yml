@@ -1,11 +1,11 @@
 services:
   db:
     image: postgres:16
-    container_name: helpdesk-api
+    container_name: helpdesk-db
     environment:
-      POSTGRES_USER: 
-      POSTGRES_PASSWORD: 
-      POSTGRES_DB: 
+      POSTGRES_USER: helpdesk-api
+      POSTGRES_PASSWORD: helpdesk-api
+      POSTGRES_DB: helpdesk-api
     ports:
       - "5433:5432"
     volumes:
