@@ -13,7 +13,7 @@ export const criarUsuario = async (req: Request, res: Response) => {
 //put usuario
 export const atualizarUsuario = async (req: Request, res: Response) => {
     const { id } = req.params;
-    const query = 'UPDATE usuarios SET nome = $1, acesso = $2, email = $3, senha = $4 WHERE id = $5';
+    const query = 'UPDATE usuarios SET nome = $1, acesso = $2, email = $3, senha = $4 WHERE id_usuario = $5';
     const values = [req.body.nome, req.body.acesso, req.body.email, req.body.senha, id];
     await db.query(query, values);
     res.status(200).json({ message: `Usuário com ID ${id} atualizado com sucesso!` });
@@ -22,7 +22,7 @@ export const atualizarUsuario = async (req: Request, res: Response) => {
 //delete usuario
 export const deletarUsuario = async (req: Request, res: Response) => {
     const { id } = req.params;
-    const query = 'DELETE FROM usuarios WHERE id = $1';
+    const query = 'DELETE FROM usuarios WHERE id_usuario = $1';
     const values = [id];
     await db.query(query, values);
     res.status(200).json({ message: `Usuário com ID ${id} deletado com sucesso!` });
