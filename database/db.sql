@@ -25,4 +25,6 @@ CREATE TABLE chamados (
     status tipo_status NOT NULL
 );
 
-select * from usuarios;
+//criando divisões por setor e cargo
+alter table usuarios add column setor varchar(50);
+alter table usuarios add column cargo varchar(50);

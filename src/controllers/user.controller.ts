@@ -5,10 +5,10 @@ import jsonwebtoken from 'jsonwebtoken';
 
 //post user
 export const criarUsuario = async (req: Request, res: Response) => {
-    const {nome ,acesso , email, senha} = req.body;
+    const {nome ,acesso , email, senha, setor, cargo} = req.body;
     const criptSenha = await bcrypt.hash(senha, 8);
-    const query = 'INSERT INTO usuarios (nome, acesso, email, senha) VALUES ($1, $2, $3, $4)';
-    const values = [nome, acesso, email, criptSenha];
+    const query = 'INSERT INTO usuarios (nome, acesso, email, senha, setor, cargo) VALUES ($1, $2, $3, $4, $5, $6)';
+    const values = [nome, acesso, email, criptSenha, setor, cargo];
     try{
         await db.query(query, values);
         res.status(201).json({ message: 'Usuário criado com sucesso!' });
@@ -20,7 +20,7 @@ export const criarUsuario = async (req: Request, res: Response) => {
 
 //get usuarios
 export const listarUsuarios = async (req: Request, res: Response) => {
-    const query = 'SELECT nome, email, acesso FROM usuarios';
+    const query = 'SELECT nome, cargo, setor, email, acesso FROM usuarios';
     try{
         const result = await db.query(query);
         res.status(200).json(result.rows);
@@ -33,8 +33,8 @@ export const listarUsuarios = async (req: Request, res: Response) => {
 //put usuario
 export const atualizarUsuario = async (req: Request, res: Response) => {
     const { id } = req.params;
-    const query = 'UPDATE usuarios SET nome = $1, acesso = $2, email = $3, senha = $4 WHERE id_usuario = $5';
-    const values = [req.body.nome, req.body.acesso, req.body.email, req.body.senha, id];
+    const query = 'UPDATE usuarios SET nome = $1, acesso = $2, email = $3, senha = $4, setor = $5, cargo = $6 WHERE id_usuario = $7' ;
+    const values = [req.body.nome, req.body.acesso, req.body.email, req.body.senha, req.body.setor, req.body.cargo, id];
     try{
         await db.query(query, values);
         res.status(200).json({ message: `Usuário com ID ${id} atualizado com sucesso!` });
