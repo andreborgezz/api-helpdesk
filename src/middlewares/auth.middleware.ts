@@ -1,6 +1,7 @@
 import {type Request, type Response, type NextFunction} from 'express';
 import jsonwebtoken from 'jsonwebtoken';
 
+//verifica se estaá logado e se o token é valido, ja que ele reseta a cada 12h
 export function autenticar(req: Request, res: Response, next: NextFunction) {
     const token = req.headers.authorization?.replace('Bearer ', '');
 
@@ -20,6 +21,7 @@ export function autenticar(req: Request, res: Response, next: NextFunction) {
     }
 };
 
+//autorização de administração de TI, para acesso total
     export function autorizarTIAdmin(req: Request, res: Response, next: NextFunction) {
         if (req.usuario?.acesso === 'TI' || req.usuario?.acesso === 'TI_ADM') {
             next();

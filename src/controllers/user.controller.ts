@@ -18,6 +18,18 @@ export const criarUsuario = async (req: Request, res: Response) => {
     }
 };
 
+//get usuarios
+export const listarUsuarios = async (req: Request, res: Response) => {
+    const query = 'SELECT nome, email, acesso FROM usuarios';
+    try{
+        const result = await db.query(query);
+        res.status(200).json(result.rows);
+    }catch(error){
+        res.status(500).json({ message: 'Erro ao listar usuários!' });
+        console.error(error);
+    }
+};
+
 //put usuario
 export const atualizarUsuario = async (req: Request, res: Response) => {
     const { id } = req.params;
